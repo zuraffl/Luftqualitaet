@@ -140,6 +140,7 @@ class RaspberryPi:
 
         else:
             # SPI device, bus = 0, device = 0
+            self.SPI.close()    # Ergänzt: vorheriges SPI-Handle freigeben, sonst bleibt es bei jedem init() offen
             self.SPI.open(0, 0)
             self.SPI.max_speed_hz = 4000000
             self.SPI.mode = 0b00
